@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School of Computer Sciences</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="header-content">
+
+        <img src="Outr.logo.jpeg"
+             alt="OUTR Logo"
+             class="logo">
+
+        <div>
+            <h2>ODISHA UNIVERSITY OF TECHNOLOGY AND RESEARCH</h2>
+            <p>Bhubaneswar, Odisha</p>
+            <h3>School of Computer Sciences</h3>
+        </div>
+
+        <!-- USER AND ADMIN LOGIN -->
+        <div class="login-buttons">
+
+            <button class="login-btn"
+                    onclick="openLogin('User')">
+                👤 User Login
+            </button>
+
+            <button class="login-btn admin-btn"
+                    onclick="openLogin('Admin')">
+                🔐 Admin Login
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="nav-container">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#faculty">Faculty</a>
+        <a href="#research">Research</a>
+        <a href="#notice">Notices</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <p class="welcome">WELCOME TO OUR DEPARTMENT</p>
+
+        <h1>SCHOOL OF COMPUTER SCIENCES</h1>
+
+        <a href="#about" class="btn">
+            Explore Department
+        </a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+
+    <h2>About</h2>
+    <div class="underline"></div>
+
+    <p>
+        School of Computer Sciences offers various programmes including
+        B.Tech, M.Tech, MCA and Ph.D. It has modern laboratories and
+        qualified faculty members with expertise in neural networks,
+        pattern recognition and image processing. Established in 1993,
+        it is one of the oldest schools of the University.
+        The Master of Computer Applications (MCA) programme
+        focuses on developing advanced knowledge in computer
+        applications, programming, software development,
+        database management, networking and emerging
+        technologies.
+    </p>
+
+    <p>
+        The school is committed to providing quality education.
+        Its alumni work as software developers, bankers,
+        academicians and entrepreneurs. The school also focuses
+        on research, innovation and professional development.
+        The department aims to provide quality technical
+        education, practical learning, research opportunities
+        and professional development to students.
+        Students are encouraged to develop problem-solving
+        abilities and innovative thinking.
+    </p>
+
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>1993</h2>
+        <p>Established</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>7+</h2>
+        <p>Programmes</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>AI & ML</h2>
+        <p>Research Areas</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>100%</h2>
+        <p>Focus on Learning</p>
+    </div>
+
+</section>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+
+    <h2>Courses</h2>
+    <div class="underline"></div>
+
+    <div class="cards" id="courseContainer"></div>
+
+</section>
+
+<!-- FACULTY -->
+<section class="section faculty" id="faculty">
+
+    <h2>Faculty Members</h2>
+    <div class="underline"></div>
+
+    <div class="faculty-grid" id="facultyContainer"></div>
+
+</section>
+
+<!-- RESEARCH -->
+<section class="section research" id="research">
+
+    <h2>Research</h2>
+    <div class="underline"></div>
+
+    <div class="cards" id="researchContainer"></div>
+
+</section>
+
+<!-- NOTICES -->
+<section class="section notices" id="notice">
+
+    <h2>Latest Announcements</h2>
+    <div class="underline"></div>
+
+    <!-- RUNNING NOTICE BAR -->
+    <div class="running-notice">
+        <div class="running-notice-label">📢 LATEST NOTICES</div>
+        <div class="running-notice-content">
+            <div class="running-notice-text" id="runningNoticeText">
+                Welcome to OUTR School of Computer Sciences!
+            </div>
+        </div>
+    </div>
+
+    <input
+        type="text"
+        id="searchNotice"
+        placeholder="🔍 Search announcements..."
+        aria-label="Search announcements">
+
+    <div class="notice-list" id="noticeContainer"></div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+
+    <h2>Contact</h2>
+    <div class="underline"></div>
+
+    <p><b>School of Computer Sciences</b></p>
+
+    <p>Odisha University of Technology and Research</p>
+
+    <p>Techno Campus, Ghatikia, Bhubaneswar - 751029, Odisha</p>
+
+    <p>Email: info@outr.ac.in</p>
+
+    <p>Website: www.outr.ac.in</p>
+
+    <a href="https://www.outr.ac.in/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn">
+       Visit Official OUTR Website
+    </a>
+
+</section>
+
+<!-- USER AND ADMIN LOGIN POPUP -->
+<div class="login-modal" id="loginModal">
+
+    <div class="login-box">
+
+        <span class="close-login"
+              onclick="closeLogin()">
+            &times;
+        </span>
+
+        <h2 id="loginTitle">User Login</h2>
+
+        <form id="loginForm">
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter Email Address"
+                autocomplete="username"
+                required>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter Password"
+                autocomplete="current-password"
+                required>
+
+            <button type="submit" class="login-submit">
+                Login
+            </button>
+
+        </form>
+
+        <p id="loginMessage"></p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        OUTR | School of Computer Sciences
+    </p>
+
+    <p>Designed for Academic and Educational Purposes</p>
+
+</footer>
+
+<button id="topButton" title="Back to top">↑</button>
+    <script src="script.js" defer></script>
+
+
+</body>
+</html>
